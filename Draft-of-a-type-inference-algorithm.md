@@ -118,13 +118,38 @@ Trait declaration does not have type
 
 ## Implementation
 
+Implementation does not have a type
+
 ### Struct implementation
 
 ```rust
-impl T {
+struct S {}
+
+impl S {
     fn foo(self: T1, x2: T2, ...) -> R {}
 }
 ```
 
 **Constraint**
-- if a function constaint a `self` arguement, then `typeof(self) = T`
+- if a function contains a `self` argument, then `typeof(self) = S`
+
+### Trait implementation
+
+```rust
+struct S {}
+
+trait T {}
+
+impl T for S {
+    fn foo(self: T1, x2: T2, ...) -> R {}
+}
+```
+
+**Constraint**
+- if a function contains a `self` argument, then `typeof(self) = S`
+
+## External blocks
+
+External blocks does not have a type
+
+
